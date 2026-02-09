@@ -31,7 +31,7 @@ class _RunMyAppState extends State<RunMyApp> {
       // TODO: Customize these themes further if desired
       theme: ThemeData(
         primarySwatch: Colors.blueGrey,
-        scaffoldBackgroundColor: Colors.grey[200], // Light mode background
+        scaffoldBackgroundColor: const Color.fromARGB(255, 252, 231, 255), // Light mode background
       ),
       darkTheme: ThemeData.dark(), // Dark mode configuration
       
@@ -44,20 +44,24 @@ class _RunMyAppState extends State<RunMyApp> {
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // PART 1 TASK: Container and Text
               AnimatedContainer(
                 duration: const Duration(milliseconds: 500), // Task 3
-                color: _themeMode == ThemeMode.dark ? Colors.white : Colors.grey, // Task 1
-                padding: const EdgeInsets.all(20),
+                color: _themeMode == ThemeMode.dark ? const Color.fromARGB(255, 221, 214, 203) : const Color.fromARGB(255, 191, 172, 198), // Task 1
+                padding: const EdgeInsets.all(50),
+                width: 500,
                 child: Column(children: [
                   const Text('Mobile App Development Testing', style: TextStyle(fontSize: 18)),
                 // Task 2 & 4: Switch with Dynamic Icon
-                  Row(
+                  Column(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
+                      // If the theme is dark, display moon symbol. Else, display sun
                       Icon(_themeMode == ThemeMode.dark ? Icons.nightlight_round : Icons.wb_sunny),
-                      Switch(value: _themeMode == ThemeMode.dark,onChanged: (isDark) {
+                      Switch(activeThumbColor: const Color.fromARGB(255, 228, 143, 38), value: _themeMode == ThemeMode.dark,onChanged: (isDark) {
                         setState(() {_themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
                         }
                         );
@@ -69,14 +73,14 @@ class _RunMyAppState extends State<RunMyApp> {
                 ),
               ),
               
-              const SizedBox(height: 20),
+              const SizedBox(height: 20), // Create spacing
               
               const Text('Choose the Theme:', style: TextStyle(fontSize: 16)),
               
               const SizedBox(height: 10),
               
 
-              // PART 1 TASK: Controls
+              // Dedicated buttons for changing theme to light or dark
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
